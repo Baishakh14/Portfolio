@@ -42,6 +42,12 @@ body::before {
     background: var(--bg-deep);
     z-index: 999;
     pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+/* Hide the solid top strip once the navbar collapses on scroll */
+body.nav-scrolled::before {
+    opacity: 0;
 }
 
 /* Smooth Section Scrolling */

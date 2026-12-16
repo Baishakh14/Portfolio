@@ -3,40 +3,51 @@
 .workspace-image {
     width: 100%;
     max-width: 650px;
-    margin-top: 6px;
     position: relative;
     z-index: 1;
+    padding: 8px;
+    border: 1px solid rgba(0, 229, 229, 0.35);
+    border-radius: 22px;
+    background: linear-gradient(145deg,
+            rgba(0, 229, 229, 0.10) 0%,
+            rgba(0, 18, 23, 0.55) 45%,
+            rgba(101, 245, 208, 0.08) 100%);
+    box-shadow:
+        0 16px 40px rgba(0, 0, 0, 0.45),
+        0 0 22px rgba(0, 229, 229, 0.12),
+        inset 0 0 18px rgba(0, 229, 229, 0.06);
+    transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+}
+
+.workspace-image:hover {
+    transform: translateY(-5px);
+    border-color: #00ffff;
+    box-shadow:
+        0 20px 46px rgba(0, 0, 0, 0.5),
+        0 0 30px rgba(0, 229, 229, 0.28),
+        inset 0 0 18px rgba(0, 229, 229, 0.10);
 }
 
 .workspace-image img {
+    display: block;
     width: 100%;
     height: auto;
-    display: block;
-    object-fit: contain;
+    aspect-ratio: 1672 / 941;
+    object-fit: cover;
+    border-radius: 15px;
+}
 
-    -webkit-mask-image: linear-gradient(to right,
-            transparent 0%,
-            black 4%,
-            black 96%,
-            transparent 100%),
-        linear-gradient(to bottom,
-            transparent 0%,
-            black 4%,
-            black 96%,
-            transparent 100%);
+@media (max-width: 600px) {
+    .workspace-image {
+        padding: 6px;
+        border-radius: 18px;
+    }
 
-    -webkit-mask-composite: source-in;
+    .workspace-image img {
+        border-radius: 12px;
+    }
 
-    mask-image: linear-gradient(to right,
-            transparent 0%,
-            black 4%,
-            black 96%,
-            transparent 100%),
-        linear-gradient(to bottom,
-            transparent 0%,
-            black 4%,
-            black 96%,
-            transparent 100%);
-
-    mask-composite: intersect;
+    .workspace-image:hover {
+        transform: none;
+    }
 }

@@ -88,3 +88,35 @@
         font-size: 13px;
     }
 }
+
+/* ================= SCROLLED HAMBURGER — RESPONSIVE ================= */
+
+@media (max-width: 900px) {
+    header.scrolled {
+        margin: 10px 0;
+    }
+}
+
+@media (max-width: 560px) {
+    header.scrolled .nav-toggle {
+        width: 46px;
+        height: 46px;
+        gap: 4px;
+    }
+
+    header.scrolled .nav-toggle span {
+        width: 20px;
+    }
+
+    header.scrolled.open .nav-toggle span:nth-child(1) {
+        transform: translateY(7px) rotate(45deg);
+    }
+
+    header.scrolled.open .nav-toggle span:nth-child(3) {
+        transform: translateY(-7px) rotate(-45deg);
+    }
+
+    header.scrolled .scroll-menu {
+        width: calc(100vw - 30px);
+    }
+}

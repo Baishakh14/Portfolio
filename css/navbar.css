@@ -15,6 +15,8 @@ header {
     box-shadow: 0 0 12px rgba(0, 229, 229, 0.15);
     z-index: 1000;
     box-sizing: border-box;
+    transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease,
+        padding 0.3s ease, margin 0.3s ease, border-radius 0.3s ease;
 }
 
 nav {
@@ -127,5 +129,210 @@ nav ul li a.active {
     nav ul li a {
         font-size: 14px;
         padding: 9px 16px;
+    }
+}
+
+/* ================= SCROLL COLLAPSE & HAMBURGER ================= */
+
+.nav-toggle {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    width: 52px;
+    height: 52px;
+    padding: 0;
+    border: 1px solid #00e5e5;
+    border-radius: 50%;
+    background: rgba(0, 18, 23, 0.95);
+    box-shadow: 0 0 14px rgba(0, 229, 229, 0.25);
+    cursor: pointer;
+    transition: background 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.nav-toggle span {
+    display: block;
+    width: 22px;
+    height: 3px;
+    border-radius: 3px;
+    background: #00e5e5;
+    transition: transform 0.3s ease, opacity 0.25s ease;
+}
+
+.nav-toggle:hover {
+    background: rgba(0, 229, 229, 0.12);
+    box-shadow: 0 0 18px rgba(0, 229, 229, 0.5);
+}
+
+.nav-toggle:focus-visible {
+    outline: 2px solid #65f5d0;
+    outline-offset: 3px;
+}
+
+/* Dropdown menu that opens below the hamburger */
+.scroll-menu {
+    display: none;
+    position: absolute;
+    top: calc(100% + 12px);
+    left: 0;
+    width: min(280px, calc(100vw - 32px));
+    padding: 16px;
+    background: rgba(0, 18, 23, 0.97);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid #00e5e5;
+    border-radius: 22px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45), 0 0 16px rgba(0, 229, 229, 0.18);
+    transform-origin: top left;
+}
+
+.scroll-menu-links {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.scroll-menu-links a {
+    display: block;
+    padding: 11px 16px;
+    color: #e8f4ff;
+    text-decoration: none;
+    font-size: 15px;
+    border: 1px solid rgba(0, 255, 255, 0.25);
+    border-radius: 14px;
+    background: rgba(0, 255, 255, 0.04);
+    transition: 0.3s ease;
+}
+
+.scroll-menu-links a:hover {
+    color: #00fbff;
+    text-shadow: 0 0 10px rgba(0, 255, 255, 0.6);
+}
+
+.scroll-menu-links a.active {
+    color: #ffffff;
+    background: rgba(0, 255, 255, 0.12);
+    border-color: #00ffff;
+    box-shadow: 0 0 12px rgba(0, 229, 229, 0.55);
+}
+
+.scroll-menu-socials {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(0, 229, 229, 0.18);
+}
+
+.scroll-menu-socials a {
+    position: relative;
+    color: #D5E8E8;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    padding-bottom: 3px;
+    transition: color 0.3s ease;
+}
+
+.scroll-menu-socials a::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: 0;
+    height: 2px;
+    background: #65F5D0;
+    box-shadow: 0 0 8px rgba(101, 245, 208, 0.5);
+    transform: translateX(-50%);
+    transition: width 0.3s ease;
+}
+
+.scroll-menu-socials a:hover {
+    color: #65F5D0;
+}
+
+.scroll-menu-socials a:hover::after {
+    width: 100%;
+}
+
+/* Scrolled state: hide full navbar, keep only the floating hamburger */
+header.scrolled {
+    margin: 12px 0;
+    padding: 0;
+    background: transparent;
+    border-color: transparent;
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    pointer-events: none;
+}
+
+header.scrolled nav {
+    justify-content: flex-start;
+}
+
+header.scrolled .logo,
+header.scrolled .nav-social-links,
+header.scrolled nav > ul {
+    display: none;
+}
+
+header.scrolled .nav-toggle {
+    display: flex;
+    margin-left: 0;
+    margin-right: auto;
+    pointer-events: auto;
+    animation: navToggleIn 0.35s ease;
+}
+
+header.scrolled.open .scroll-menu {
+    display: block;
+    pointer-events: auto;
+    animation: scrollMenuIn 0.25s ease;
+}
+
+header.scrolled.open .nav-toggle {
+    background: rgba(0, 229, 229, 0.12);
+    box-shadow: 0 0 18px rgba(0, 229, 229, 0.5);
+}
+
+header.scrolled.open .nav-toggle span:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+}
+
+header.scrolled.open .nav-toggle span:nth-child(2) {
+    opacity: 0;
+    transform: scaleX(0);
+}
+
+header.scrolled.open .nav-toggle span:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
+}
+
+@keyframes navToggleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.75);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes scrollMenuIn {
+    from {
+        opacity: 0;
+        transform: translateY(-8px) scale(0.96);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
     }
 }

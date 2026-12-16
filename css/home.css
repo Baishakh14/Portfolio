@@ -2,7 +2,7 @@
 #home {
     display: grid;
     grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-    align-items: center;
+    align-items: stretch;
     gap: 40px;
 
     width: 100%;
@@ -15,6 +15,7 @@
 .intro {
     min-width: 0;
     max-width: 720px;
+    align-self: center;
 }
 
 .intro h1 {
@@ -37,9 +38,12 @@
 /* ================= WORKSPACE ================= */
 .workspace {
     min-width: 0;
+    height: 100%;
     display: flex;
     flex-direction: column;
     align-items: center;
+    justify-content: flex-end;
+    gap: clamp(18px, 1.8vw, 26px);
 }
 
 /* Languages & Tools Container */
@@ -50,11 +54,28 @@
 
 /* Section Heading */
 .languages-tools h3 {
+    position: relative;
+    display: block;
+    width: fit-content;
+    margin: 0 auto 16px;
+    padding-bottom: 8px;
     color: #10f4d9;
     text-align: center;
     font-size: 18px;
     font-weight: 500;
-    margin-bottom: 14px;
+    letter-spacing: 0.5px;
+}
+
+.languages-tools h3::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: 44px;
+    height: 2px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, transparent, #10f4d9, transparent);
+    transform: translateX(-50%);
 }
 
 /* Technology Icons Grid */
@@ -62,24 +83,24 @@
     display: flex;
     justify-content: center;
     flex-wrap: wrap;
-    gap: 8px;
+    gap: 9px;
     position: relative;
     z-index: 2;
 }
 
 /* Individual Icon */
 .tool-icon {
-    width: 40px;
-    height: 40px;
-    flex: 0 0 40px;
+    width: 42px;
+    height: 42px;
+    flex: 0 0 42px;
     display: flex;
     justify-content: center;
     align-items: center;
     border: 1px solid #00e5e5;
-    border-radius: 10px;
+    border-radius: 11px;
     background: rgba(0, 229, 229, 0.06);
     position: relative;
-    transition: border-color 0.3s ease, background 0.3s ease;
+    transition: border-color 0.3s ease, background 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 /* Icon Image */
@@ -92,15 +113,21 @@
 .tool-icon:hover {
     border-color: #00ffff;
     background: rgba(0, 229, 229, 0.20);
+    transform: translateY(-3px);
+    box-shadow: 0 0 12px rgba(0, 229, 229, 0.35);
 }
 
 /* Language name below each icon (shown on hover / focus) */
 .tool-icon span {
     display: none;
     position: absolute;
-    top: 45px;
+    top: 48px;
+    padding: 2px 8px;
+    border: 1px solid rgba(0, 229, 229, 0.35);
+    border-radius: 6px;
+    background: rgba(0, 18, 23, 0.92);
     color: #00ffff;
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 600;
     white-space: nowrap;
     z-index: 3;
@@ -121,6 +148,12 @@
 
     .intro {
         max-width: 100%;
+    }
+
+    .workspace {
+        height: auto;
+        justify-content: center;
+        gap: 22px;
     }
 }
 

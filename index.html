@@ -16,6 +16,7 @@
     <link rel="stylesheet" href="css/workspace.css">
     <link rel="stylesheet" href="css/project-links.css">
     <link rel="stylesheet" href="css/responsive-navbar.css">
+    <link rel="stylesheet" href="css/footer.css">
 </head>
 
 <body>
@@ -23,7 +24,7 @@
 
     <!-- Navbar -->
     <header>
-        <nav>
+        <nav id="site-nav">
             <div class="logo">
                 &lt;/&gt; Baishakh.
             </div>
@@ -44,7 +45,32 @@
                 <li><a href="#about">About</a></li>
                 <li><a href="#project-details">Featured Project</a></li>
             </ul>
+
+            <!-- Hamburger toggle (visible only when scrolled) -->
+            <button class="nav-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false"
+                aria-controls="scroll-menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
         </nav>
+
+        <!-- Compact menu that opens from the hamburger on scroll -->
+        <div class="scroll-menu" id="scroll-menu">
+            <ul class="scroll-menu-links">
+                <li><a href="#home" class="active">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#project-details">Featured Project</a></li>
+            </ul>
+
+            <div class="scroll-menu-socials">
+                <a href="https://github.com/Baishakh14" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a href="https://www.linkedin.com/in/mahfiz-rahman-649284261/" target="_blank"
+                    rel="noopener noreferrer">LinkedIn</a>
+                <a href="https://mail.google.com/mail/?view=cm&fs=1&to=mahfizrahmanbaishakh@gmail.com" target="_blank"
+                    rel="noopener noreferrer">Email</a>
+            </div>
+        </div>
     </header>
 
 
@@ -631,6 +657,54 @@
         </section>
 
     </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="site-footer">
+        <div class="footer-top">
+
+            <div class="footer-brand">
+                <a href="#home" class="footer-logo">&lt;/&gt; Baishakh.</a>
+                <p class="footer-tagline">Think. Learn. Solve. Stay Consistent. Keep Enjoying ❤️</p>
+                <p class="footer-desc">
+                    Competitive Programmer & Developer — turning Data Structures
+                    and Algorithms into practical, real-world solutions.
+                </p>
+            </div>
+
+            <div class="footer-col">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#project-details">Featured Project</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h3>Get in Touch</h3>
+                <ul class="footer-links">
+                    <li><a href="https://github.com/Baishakh14" target="_blank" rel="noopener noreferrer">GitHub</a>
+                    </li>
+                    <li><a href="https://www.linkedin.com/in/mahfiz-rahman-649284261/" target="_blank"
+                            rel="noopener noreferrer">LinkedIn</a></li>
+                    <li><a href="https://mail.google.com/mail/?view=cm&fs=1&to=mahfizrahmanbaishakh@gmail.com"
+                            target="_blank" rel="noopener noreferrer">Email</a></li>
+                </ul>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p class="footer-copy">
+                © <span id="footer-year">2026</span> Mahfiz Rahman Baishakh. All rights reserved.
+            </p>
+
+            <a href="#home" class="footer-top-btn">
+                Back to Top <span aria-hidden="true">↑</span>
+            </a>
+        </div>
+    </footer>
+
     <script src="js/navbar.js"></script>
 </body>
 
