@@ -1,3 +1,17 @@
+/* ================= GLOBAL VARIABLES ================= */
+
+:root {
+    /* Updated by js/navbar.js so the fixed navbar never covers content */
+    --nav-bottom: 77px;
+    --nav-offset: 91px;
+
+    --bg-deep: #001217;
+    --accent: #00e5e5;
+    --accent-soft: #10f4d9;
+    --text-main: #e8f4ff;
+    --text-muted: #d5dfdf;
+}
+
 /* Basic Reset */
 * {
     margin: 0;
@@ -12,9 +26,11 @@ body {
         radial-gradient(circle at 15% 20%, #063b40 0%, transparent 35%),
         radial-gradient(circle at 85% 70%, #042c35 0%, transparent 40%);
     font-family: Arial, sans-serif;
-    color: #e8f4ff;
-    padding-top: 100px;
+    color: var(--text-main);
+    padding-top: var(--nav-offset);
+    overflow-x: hidden;
 }
+
 /* Solid Background Behind Fixed Navbar */
 body::before {
     content: "";
@@ -22,18 +38,46 @@ body::before {
     top: 0;
     left: 0;
     width: 100%;
-    height: 90px;
-    background: #001217;
+    height: var(--nav-bottom);
+    background: var(--bg-deep);
     z-index: 999;
     pointer-events: none;
 }
+
 /* Smooth Section Scrolling */
 html {
     scroll-behavior: smooth;
-    scroll-padding-top: 110px;
+    scroll-padding-top: calc(var(--nav-offset) + 10px);
 }
+
+/* Images never overflow their container */
+img {
+    max-width: 100%;
+}
+
 /* ================= GLOBAL TEXT ALIGNMENT ================= */
 
 p {
     text-align: justify;
+}
+
+@media (max-width: 600px) {
+    p {
+        text-align: left;
+    }
+}
+
+/* Fallback navbar offset when JS is disabled (JS sets exact values) */
+@media (max-width: 900px) {
+    :root {
+        --nav-bottom: 96px;
+        --nav-offset: 110px;
+    }
+}
+
+@media (max-width: 560px) {
+    :root {
+        --nav-bottom: 126px;
+        --nav-offset: 140px;
+    }
 }

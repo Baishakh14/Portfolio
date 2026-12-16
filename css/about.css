@@ -1,8 +1,7 @@
 /* ================= ABOUT SECTION ================= */
 
 #about {
-    margin-top: -230px;
-    padding: 60px 5%;
+    padding: 80px 5% 30px;
 }
 
 /* About Section Heading */
@@ -15,7 +14,7 @@
 }
 
 .about-heading h2 {
-    font-size: 36px;
+    font-size: clamp(26px, 3vw, 36px);
     color: #dbf6ef;
     white-space: nowrap;
     margin: 0;
@@ -24,6 +23,7 @@
 /* Heading Divider Lines */
 .heading-line {
     flex: 1;
+    min-width: 0;
     height: 1px;
     background: #35e5b8;
     border-radius: 10px;
@@ -34,16 +34,16 @@
 .about-intro {
     display: flex;
     align-items: flex-start;
-    gap: 35px;
+    gap: 40px;
     width: 100%;
-    margin-top: 40px;
+    max-width: 1200px;
+    margin: 40px auto 0;
 }
 
 /* Profile Picture */
 .about-image {
-    flex-shrink: 0;
-    /* width: 250px; */
-    transform: translateY(-30px);
+    flex: 0 0 250px;
+    width: 250px;
 }
 
 .about-image img {
@@ -51,28 +51,26 @@
     height: 300px;
     object-fit: cover;
     border-radius: 18px;
-    border: none;
-    box-shadow: none;
+    display: block;
 }
 
 /* Introduction Text */
 .about-text {
     flex: 1;
     min-width: 0;
-    transform: translateY(-10px);
 }
 
 .about-text h3 {
-    font-size: 28px;
+    font-size: clamp(22px, 2.3vw, 28px);
     color: #00f4b7;
     margin: 0 0 18px;
 }
 
 /* Introduction Paragraph */
 .about-text p {
-    font-size: 18.5px;
+    font-size: clamp(15px, 1.4vw, 18.5px);
     font-weight: 400;
-    line-height: 1.6;
+    line-height: 1.65;
     letter-spacing: 0.2px;
     color: #d5dfdf;
     margin-bottom: 18px;
@@ -81,13 +79,11 @@
 
 /* Professional Role Highlight */
 .role-highlight {
-    font-size: 22px;
-    font-weight: 60;
+    font-size: clamp(17px, 1.7vw, 22px);
+    font-weight: 600;
     color: #f3fbf1;
-    margin: -8px 0 22px;
+    margin: 0 0 20px;
     line-height: 1.7;
-    /* text-shadow: 0 0 8px rgba(226, 248, 242, 0.719); */
-    transform: translate(-5px, -8px);
     font-family: "Times New Roman", Times, serif;
 }
 
@@ -100,69 +96,25 @@
 
 .about-cp {
     width: 100%;
-    margin-top: 55px;
+    max-width: 1200px;
+    margin: 55px auto 0;
 }
 
-.about-cp h3 {
-    font-size: 26px;
-    color: #65f5d0;
-    margin-bottom: 18px;
-}
-
-.about-cp p {
-    font-size: 18px;
-    font-weight: 400;
-    line-height: 1.7;
-    letter-spacing: 0.2px;
-    color: #d5dfdf;
-    margin-bottom: 18px;
-    font-family: "Lucida Console", "Courier New", monospace;
-    transform: translateY(-10px);
-
-}
-
-.about-cp h3 {
-    position: relative;
-    display: inline-block;
-}
-
-.about-cp h3::after {
-    content: "";
-    display: block;
-    width: 65px;
-    height: 2px;
-    background: #65f5d0;
-    margin-top: 8px;
-    border-radius: 2px;
-}
-.profile-item img {
-    width: 28px;
-    height: 28px;
-    object-fit: contain;
-    background: #ffffff;
-    padding: 3px;
-    border-radius: 6px;
-}
-
-/* ================= PROFILE LINKS ================= */
-
-.about-profiles {
-    width: 100%;
-    margin-top: 55px;
-    transform: translateY(-10px);
-}
-
-/* Profile Section Heading */
-.about-profiles h3 {
-    font-size: 26px;
+.about-cp h3,
+.about-profiles h3,
+.about-achievements h3,
+.about-extra h3 {
+    font-size: clamp(21px, 2.1vw, 26px);
     color: #65f5d0;
     margin-bottom: 25px;
     position: relative;
     display: inline-block;
 }
 
-/* Heading Underline */
-.about-profiles h3::after {
+.about-cp h3::after,
+.about-profiles h3::after,
+.about-achievements h3::after,
+.about-extra h3::after {
     content: "";
     display: block;
     width: 65px;
@@ -172,19 +124,39 @@
     border-radius: 2px;
 }
 
+.about-cp p {
+    font-size: clamp(15px, 1.4vw, 18px);
+    font-weight: 400;
+    line-height: 1.7;
+    letter-spacing: 0.2px;
+    color: #d5dfdf;
+    margin-bottom: 18px;
+    font-family: "Lucida Console", "Courier New", monospace;
+}
+
+/* ================= PROFILE LINKS ================= */
+
+.about-profiles {
+    width: 100%;
+    max-width: 1200px;
+    margin: 55px auto 0;
+}
+
 /* Individual Profile */
 .profile-item {
     display: flex;
     align-items: center;
+    flex-wrap: wrap;
     gap: 12px;
     margin-bottom: 18px;
-    font-size: 18px;
+    font-size: clamp(15px, 1.4vw, 18px);
 }
 
 /* Profile Logo */
 .profile-item img {
     width: 40px;
     height: 40px;
+    min-width: 40px;
     object-fit: contain;
     background: #ffffff;
     padding: 3px;
@@ -199,7 +171,6 @@
     font-family: "Lucida Console", "Courier New", monospace;
 }
 
-
 /* Profile Username Link */
 .profile-item a {
     position: relative;
@@ -209,6 +180,7 @@
     font-family: "Lucida Console", "Courier New", monospace;
     padding-bottom: 4px;
     transition: color 0.3s ease;
+    overflow-wrap: anywhere;
 }
 
 /* Premium Hover Underline */
@@ -232,52 +204,36 @@
     width: 100%;
 }
 
-
 /* ================= CONTEST PARTICIPATION & ACHIEVEMENTS ================= */
 
 .about-achievements {
     width: 100%;
-    margin-top: 55px;
+    max-width: 1200px;
+    margin: 55px auto 0;
 }
 
-/* Section Heading */
-.about-achievements h3 {
-    font-size: 26px;
-    color: #65f5d0;
-    margin-bottom: 25px;
-    position: relative;
-    display: inline-block;
-}
-
-.about-achievements h3::after {
-    content: "";
-    display: block;
-    width: 65px;
-    height: 2px;
-    background: #65f5d0;
-    margin-top: 8px;
-    border-radius: 2px;
-}
-
-/* Achievement List */
-.about-achievements ul {
+.about-achievements ul,
+.about-extra ul {
     list-style: none;
     padding: 0;
     margin: 0;
+    font-family: "Lucida Console", "Courier New", monospace;
 }
 
-.about-achievements li {
-    font-size: 18px;
+.about-achievements li,
+.about-extra li {
+    font-size: clamp(15px, 1.4vw, 18px);
     line-height: 1.7;
     color: #d5dfdf;
-    margin-bottom: 2px;
+    margin-bottom: 4px;
     padding-left: 22px;
     position: relative;
     font-family: "Lucida Console", "Courier New", monospace;
 }
 
 /* Small Teal Bullet */
-.about-achievements li::before {
+.about-achievements li::before,
+.about-extra li::before {
     content: "▹";
     position: absolute;
     left: 0;
@@ -295,58 +251,18 @@
 .about-achievements li strong:hover {
     text-shadow: 0 0 8px rgba(75, 194, 237, 0.718);
 }
+
 /* ================= EXTRA ACTIVITIES ================= */
 
 .about-extra {
     width: 100%;
-    margin-top: 55px;
-    line-height: 1;
-}
-
-/* Section Heading */
-.about-extra h3 {
-    font-size: 26px;
-    color: #65f5d0;
-    margin-bottom: 25px;
-    position: relative;
-    display: inline-block;
-}
-
-/* Heading Underline */
-.about-extra h3::after {
-    content: "";
-    display: block;
-    width: 65px;
-    height: 2px;
-    background: #65f5d0;
-    margin-top: 8px;
-    border-radius: 2px;
-}
-
-/* Activities List */
-.about-extra ul {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    font-family: "Lucida Console", "Courier New", monospace;
+    max-width: 1200px;
+    margin: 55px auto 0;
 }
 
 .about-extra li {
-    font-size: 18px;
-    line-height: 1.5;
-    color: #d5dfdf;
+    line-height: 1.6;
     margin-bottom: 10px;
-    padding-left: 22px;
-    position: relative;
-}
-
-/* Small Teal Bullet */
-.about-extra li::before {
-    content: "▹";
-    position: absolute;
-    left: 0;
-    color: #65f5d0;
-    font-size: 20px;
 }
 
 /* Highlight Activity Titles */
@@ -360,3 +276,56 @@
     text-shadow: 0 0 8px rgba(75, 194, 237, 0.718);
 }
 
+/* ================= ABOUT RESPONSIVE ================= */
+
+@media (max-width: 900px) {
+    .about-intro {
+        flex-direction: column;
+        align-items: center;
+        gap: 26px;
+        margin-top: 30px;
+    }
+
+    .about-image {
+        flex: none;
+        width: 220px;
+    }
+
+    .about-image img {
+        height: 260px;
+    }
+
+    .about-text {
+        width: 100%;
+    }
+}
+
+@media (max-width: 600px) {
+    #about {
+        padding: 50px 20px 20px;
+    }
+
+    .about-heading {
+        gap: 15px;
+        margin-bottom: 35px;
+    }
+
+    .about-cp,
+    .about-profiles,
+    .about-achievements,
+    .about-extra {
+        margin-top: 42px;
+    }
+
+    .about-image {
+        width: 190px;
+    }
+
+    .about-image img {
+        height: 225px;
+    }
+
+    .role-highlight {
+        margin-bottom: 16px;
+    }
+}

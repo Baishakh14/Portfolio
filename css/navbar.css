@@ -1,4 +1,5 @@
-/* Navbar */
+/* ================= NAVBAR ================= */
+
 header {
     position: fixed;
     top: 0;
@@ -20,6 +21,7 @@ nav {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 20px;
 }
 
 /* Logo */
@@ -27,6 +29,7 @@ nav {
     color: #00e5e5;
     font-size: 34px;
     font-weight: bold;
+    white-space: nowrap;
 }
 
 /* Navigation Links */
@@ -60,27 +63,6 @@ nav ul li a.active {
     box-shadow: 0 0 12px #00e5e5;
 }
 
-/* Mobile Navbar */
-@media (max-width: 600px) {
-    header {
-        padding: 12px 18px;
-    }
-
-    nav ul {
-        gap: 8px;
-    }
-
-    nav ul li a {
-        padding: 8px 10px;
-        font-size: 12px;
-    }
-
-    .logo {
-        font-size: 22px;
-    }
-}
-
-
 /* GitHub, LinkedIn & Email Links */
 .nav-social-links {
     display: flex;
@@ -89,7 +71,6 @@ nav ul li a.active {
 }
 
 .nav-social-links a {
-    /* font-family: "Lucida Console", "Courier New", monospace; */
     position: relative;
     color: #D5E8E8;
     text-decoration: none;
@@ -122,3 +103,29 @@ nav ul li a.active {
     width: 100%;
 }
 
+/* ================= SMALL LAPTOP ================= */
+
+@media (max-width: 1100px) {
+    header {
+        left: 2.5%;
+        right: 2.5%;
+        padding: 10px 24px;
+    }
+
+    .logo {
+        font-size: 28px;
+    }
+
+    .nav-social-links {
+        gap: 22px;
+    }
+
+    .nav-social-links a {
+        font-size: 15px;
+    }
+
+    nav ul li a {
+        font-size: 14px;
+        padding: 9px 16px;
+    }
+}

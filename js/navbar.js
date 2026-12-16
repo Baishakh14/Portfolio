@@ -1,4 +1,28 @@
 
+// ================= NAVBAR OFFSET =================
+// Keeps body padding & anchor scrolling in sync with the fixed navbar height
+// (the navbar changes height across breakpoints).
+
+const navbar = document.querySelector("header");
+const root = document.documentElement;
+
+function updateNavOffset() {
+    if (!navbar) return;
+
+    const bottom = Math.ceil(navbar.getBoundingClientRect().bottom);
+    root.style.setProperty("--nav-bottom", `${bottom}px`);
+    root.style.setProperty("--nav-offset", `${bottom + 14}px`);
+}
+
+updateNavOffset();
+window.addEventListener("load", updateNavOffset);
+window.addEventListener("resize", updateNavOffset);
+
+if ("ResizeObserver" in window && navbar) {
+    new ResizeObserver(updateNavOffset).observe(navbar);
+}
+
+
 // ================= NAVBAR ACTIVE LINK =================
 
 // Select all navbar links

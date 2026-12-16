@@ -1,38 +1,34 @@
-/* Featured Project Section */
+/* ================= FEATURED PROJECT CARD ================= */
+
 .featured-project {
     display: flex;
     align-items: center;
-    gap: 15px;
+    gap: 16px;
 
-    width: 60%;
-    max-width: 600px;
-    margin: 15px 0 0;
-    padding: 12px 16px;
+    width: 100%;
+    max-width: 620px;
+    margin: 28px 0 0;
+    padding: 16px 18px;
 
     background: rgba(10, 40, 45, 0.55);
     border: 1px solid rgba(16, 244, 217, 0.25);
     border-radius: 18px;
 
-    transform: translate(50px, -220px);
     text-decoration: none;
     color: inherit;
     cursor: pointer;
-}
-
-/* Hover Effect */
-.featured-project {
     transition: all 0.3s ease;
 }
 
 .featured-project:hover {
     border-color: #10f4d9;
     box-shadow: 0 0 20px rgba(16, 244, 217, 0.3);
-    transform: translate(50px, -225px);
+    transform: translateY(-4px);
 }
 
 /* Project Image */
 .project-image {
-    flex: 0 0 160px;
+    flex: 0 0 150px;
     min-width: 0;
 
     display: flex;
@@ -49,8 +45,8 @@
     font-size: 12px;
     font-weight: 600;
     letter-spacing: 1.5px;
-    transform: translateY(-5px);
     margin-bottom: 8px;
+    text-align: center;
 }
 
 .project-image img {
@@ -68,14 +64,14 @@
 
 .project-info h2 {
     color: #10f4d9;
-    font-size: 25px;
+    font-size: clamp(21px, 2vw, 25px);
     margin: 0 0 8px;
 }
 
 .project-info p {
     color: #d0e5e5;
-    font-size: 19px;
-    line-height: 1.45;
+    font-size: clamp(15px, 1.3vw, 17px);
+    line-height: 1.5;
     margin: 0 0 12px;
 }
 
@@ -86,45 +82,49 @@
     gap: 6px;
 }
 
-/* Hover Effect */
 .project-tech span {
     padding: 5px 10px;
     color: #10f4d9;
     background: rgba(16, 244, 217, 0.08);
     border: 1px solid rgba(16, 244, 217, 0.25);
     border-radius: 20px;
-    font-size: 14px;
+    font-size: 13px;
 }
 
-/*
-.project-tech span:hover {
-    background: rgba(16, 244, 217, 0.20);
-    border-color: #10f4d9;
-    box-shadow: 0 0 12px rgba(16, 244, 217, 0.3);
-    transform: translateY(-3px);
-}
-*/
+/* ================= FEATURED PROJECT RESPONSIVE ================= */
 
-/* Responsive Design */
 @media (max-width: 600px) {
     .featured-project {
         flex-direction: column;
         text-align: center;
-        width: 90%;
-        margin: 15px auto;
-        padding: 18px;
+        padding: 18px 16px;
+        margin-top: 24px;
+    }
+
+    .featured-project:hover {
         transform: none;
     }
 
     .project-image {
         flex: none;
-        width: 130px;
+        width: 126px;
+    }
+
+    .project-info p {
+        text-align: center;
     }
 
     .project-tech {
         justify-content: center;
     }
 }
+
+/* ================= PROJECT DETAILS SECTION ================= */
+
+#project-details {
+    padding: 40px 0 90px;
+}
+
 /* Project Section Heading */
 .project-details-heading {
     display: flex;
@@ -132,16 +132,14 @@
     justify-content: center;
     gap: 25px;
 
-    width: 90%;
-    margin-left: auto;
-    margin-right: auto;
-    margin-bottom: 55px;
+    width: min(1100px, 90%);
+    margin: 0 auto 55px;
     box-sizing: border-box;
 }
 
 .project-details-heading h2 {
     color: #dbf6ef;
-    font-size: 36px;
+    font-size: clamp(26px, 3vw, 36px);
     white-space: nowrap;
 }
 
@@ -152,72 +150,19 @@
     background: #10f4d9;
 }
 
-.project-details-heading h2 {
-    color: #dbf6ef;
-    font-size: 36px;
-    white-space: nowrap;
-}
-
-/* Horizontal Lines */
-.project-details-heading .heading-line {
-    flex: 1;
-    height: 1px;
-    background: #10f4d9;
-}
 /* ================= PROJECT OVERVIEW ================= */
 
 .project-overview {
-    width: 90%;
+    width: min(1100px, 90%);
     margin: 0 auto;
-    transform: translateY(-20px);
-    
 }
 
-.project-status {
-    color: #10f4d9;
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: 1.5px;
-}
-
-.project-overview h3 {
-    color: #10f4d9;
-    font-size: 30px;
-    margin: 12px 0;
-}
-
-.project-overview p {
-    font-family: "Lucida Console", "Courier New", monospace;
-    color: #d5dfdf;
-    font-size: 20px;
-    line-height: 1.7;
-    margin: 0;
-}
-
-/* Mobile Responsive */
-@media (max-width: 750px) {
-
-    .project-overview {
-        width: 95%;
-    }
-
-    .project-status {
-        font-size: 11px;
-    }
-
-    .project-overview h3 {
-        font-size: 25px;
-    }
-
-    .project-overview p {
-        font-size: 15px;
-        line-height: 1.7;
-    }
-}
-/* Smart Dictionary Underline */
 .project-overview h3 {
     position: relative;
     display: inline-block;
+    color: #10f4d9;
+    font-size: clamp(23px, 2.5vw, 30px);
+    margin: 0 0 22px;
 }
 
 .project-overview h3::after {
@@ -225,44 +170,43 @@
     position: absolute;
     left: 0;
     bottom: -7px;
-
     width: 55px;
     height: 3px;
-
     background: #10f4d9;
     border-radius: 5px;
     box-shadow: 0 0 8px rgba(16, 244, 217, 0.4);
 }
 
+.project-overview p {
+    font-family: "Lucida Console", "Courier New", monospace;
+    color: #d5dfdf;
+    font-size: clamp(15px, 1.5vw, 20px);
+    line-height: 1.7;
+    margin: 0;
+}
+
 /* ================= WHY I BUILT THIS ================= */
 
 .project-motivation {
-    width: 90%;
-    margin: 65px auto 0;
-    transform: translateY(-20px);
-    
+    width: min(1100px, 90%);
+    margin: 60px auto 0;
 }
 
 .project-motivation h3 {
     position: relative;
     display: inline-block;
-
     color: #10f4d9;
-    font-size: 28px;
-    margin-bottom: 25px;
-    
+    font-size: clamp(22px, 2.3vw, 28px);
+    margin-bottom: 22px;
 }
 
-/* Small underline below heading */
 .project-motivation h3::after {
     content: "";
     position: absolute;
     left: 0;
     bottom: -7px;
-
     width: 55px;
     height: 3px;
-
     background: #10f4d9;
     border-radius: 5px;
     box-shadow: 0 0 8px rgba(16, 244, 217, 0.4);
@@ -270,72 +214,44 @@
 
 .project-motivation p {
     color: #d5dfdf;
-    font-size: 20px;
+    font-size: clamp(15px, 1.5vw, 20px);
     line-height: 1.8;
     margin: 0;
     font-family: "Lucida Console", "Courier New", monospace;
 }
 
-/* Highlight Trie Data Structure */
 .project-motivation strong {
     color: #10f4d9;
     font-weight: 700;
 }
 
-/* ================= MOBILE RESPONSIVE ================= */
-
-@media (max-width: 750px) {
-
-    .project-motivation {
-        width: 95%;
-        margin-top: 45px;
-    }
-
-    .project-motivation h3 {
-        font-size: 24px;
-        margin-bottom: 22px;
-    }
-
-    .project-motivation p {
-        font-size: 15px;
-        line-height: 1.7;
-    }
-}
-
 /* ================= USING TECHNOLOGIES ================= */
 
 .project-technologies {
-    width: 90%;
-    margin: 65px auto 0;
-    transform: translateY(-30px);
+    width: min(1100px, 90%);
+    margin: 60px auto 0;
 }
 
-/* Heading */
 .project-technologies h3 {
     position: relative;
     display: inline-block;
-
     color: #10f4d9;
-    font-size: 28px;
-    margin-bottom: 25px;
+    font-size: clamp(22px, 2.3vw, 28px);
+    margin-bottom: 22px;
 }
 
-/* Small underline below heading */
 .project-technologies h3::after {
     content: "";
     position: absolute;
     left: 0;
     bottom: -7px;
-
     width: 55px;
     height: 3px;
-
     background: #10f4d9;
     border-radius: 5px;
     box-shadow: 0 0 8px rgba(16, 244, 217, 0.4);
 }
 
-/* Technology List */
 .project-technologies ul {
     font-family: "Lucida Console", "Courier New", monospace;
     display: flex;
@@ -347,12 +263,9 @@
     margin: 0;
 }
 
-/* Individual Technology */
-
 .project-technologies li {
-    transform: translateY(-10px);
     color: #d5dfdf;
-    font-size: 22px;
+    font-size: clamp(15px, 1.5vw, 21px);
     line-height: 1.8;
     margin: 0;
     font-family: "Lucida Console", "Courier New", monospace;
@@ -361,69 +274,31 @@
     gap: 9px;
 }
 
-/* Dot before each technology */
 .project-technologies li::before {
     content: "";
     width: 7px;
     height: 7px;
     min-width: 7px;
-
     background: #10f4d9;
     border-radius: 50%;
 }
 
-
-/* Highlight Trie
-.project-technologies li strong {
-    color: #10f4d9;
-    font-weight: 700;
-} */
-
-/* ================= MOBILE RESPONSIVE ================= */
-
-@media (max-width: 750px) {
-
-    .project-technologies {
-        width: 95%;
-        margin-top: 45px;
-    }
-
-    .project-technologies h3 {
-        font-size: 24px;
-        margin-bottom: 22px;
-    }
-
-    .project-technologies ul {
-        gap: 10px 20px;
-    }
-
-    .project-technologies li {
-        font-size: 15px;
-        line-height: 1.7;
-    }
-}
 /* ================= PROJECT OBJECTIVES ================= */
 
 .project-objectives {
-    width: 90%;
-    margin: 65px auto 0;
-    transform: translateY(-20px);
-
+    width: min(1100px, 90%);
+    margin: 60px auto 0;
 }
 
-/* Section Heading */
 .project-objectives h3 {
     position: relative;
     display: inline-block;
     color: #10f4d9;
-    font-size: 28px;
-    margin-bottom: 25px;
-    
-    
+    font-size: clamp(22px, 2.3vw, 28px);
+    margin-bottom: 22px;
 }
 
 .project-objectives h3::after {
-    
     content: "";
     position: absolute;
     left: 0;
@@ -435,28 +310,24 @@
     box-shadow: 0 0 8px rgba(16, 244, 217, 0.4);
 }
 
-/* Individual Objectives */
 .objective-item {
     margin-bottom: 30px;
-    
 }
 
 .objective-item h4 {
     color: #dbf6ef;
-    font-size: 23px;
+    font-size: clamp(18px, 1.8vw, 23px);
     margin-bottom: 12px;
-    
 }
 
 .objective-item p {
     color: #d5dfdf;
-    font-size: 20px;
+    font-size: clamp(15px, 1.5vw, 20px);
     line-height: 1.8;
     margin: 0 0 12px;
     font-family: "Lucida Console", "Courier New", monospace;
 }
 
-/* Complexity List */
 .objective-item ul {
     list-style: none;
     padding: 0;
@@ -465,7 +336,7 @@
 
 .objective-item li {
     color: #d5dfdf;
-    font-size: 20px;
+    font-size: clamp(15px, 1.5vw, 20px);
     line-height: 1.8;
     margin-bottom: 5px;
 }
@@ -475,44 +346,18 @@
     font-weight: 600;
 }
 
-/* Responsive Design */
-@media (max-width: 750px) {
-
-    .project-objectives {
-        width: 95%;
-        margin-top: 45px;
-    }
-
-    .project-objectives h3 {
-        font-size: 24px;
-        margin-bottom: 22px;
-    }
-
-    .objective-item h4 {
-        font-size: 18px;
-    }
-
-    .objective-item p,
-    .objective-item li {
-        font-size: 15px;
-        line-height: 1.7;
-    }
-}
-
-/* ================= ADDITIONAL FEATURES ================= */
+/* ================= FEATURES ================= */
 
 .project-features {
-    width: 90%;
-    margin: 65px auto 0;
-    transform: translateY(-50px);
+    width: min(1100px, 90%);
+    margin: 60px auto 0;
 }
-
 
 .project-features h3 {
     position: relative;
     display: inline-block;
     color: #10f4d9;
-    font-size: 28px;
+    font-size: clamp(22px, 2.3vw, 28px);
     margin-bottom: 25px;
 }
 
@@ -528,16 +373,16 @@
     box-shadow: 0 0 8px rgba(16, 244, 217, 0.4);
 }
 
-
-/* Three cards in one row */
+/* Cards in one row on desktop */
 .features-container {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 20px;
 }
 
-/* Individual feature card */
 .feature-card {
+    display: flex;
+    flex-direction: column;
     padding: 25px 20px;
     background: rgba(10, 40, 45, 0.55);
     border: 1px solid rgba(16, 244, 217, 0.25);
@@ -553,31 +398,82 @@
 
 .feature-card h4 {
     color: #dbf6ef;
-    font-size: 20px;
-    margin-bottom: 15px;
+    font-size: clamp(18px, 1.6vw, 20px);
+    margin-bottom: 12px;
 }
 
 .feature-card p {
     color: #d5dfdf;
-    font-size: 20px;
-    line-height: 1.5;
-    /* font-family: "Lucida Console", "Courier New", monospace; */
+    font-size: clamp(15px, 1.3vw, 17px);
+    line-height: 1.6;
+    margin-bottom: 14px;
 }
 
 .feature-card strong {
     color: #10f4d9;
     font-size: 15px;
+    margin-top: auto;
 }
 
-/* Responsive design */
-@media (max-width: 750px) {
+/* ================= RESPONSIVE PROJECT DETAILS ================= */
+
+@media (max-width: 1024px) {
     .features-container {
-        grid-template-columns: 1fr;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .project-features {
-        width: 95%;
+    .feature-card:last-child {
+        grid-column: 1 / -1;
     }
 }
 
+@media (max-width: 750px) {
+    #project-details {
+        padding: 28px 0 70px;
+    }
 
+    .project-details-heading {
+        gap: 15px;
+        margin-bottom: 40px;
+    }
+
+    .project-motivation,
+    .project-technologies,
+    .project-objectives,
+    .project-features {
+        width: 92%;
+        margin-top: 45px;
+    }
+}
+
+@media (max-width: 700px) {
+    .features-container {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .feature-card:last-child {
+        grid-column: auto;
+    }
+}
+
+@media (max-width: 480px) {
+    .project-details-heading {
+        gap: 12px;
+    }
+
+    .project-details-heading h2 {
+        font-size: 24px;
+    }
+
+    .project-overview,
+    .project-motivation,
+    .project-technologies,
+    .project-objectives,
+    .project-features {
+        width: 92%;
+    }
+
+    .feature-card {
+        padding: 20px 16px;
+    }
+}

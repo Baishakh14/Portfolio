@@ -1,11 +1,12 @@
+/* ================= COMPETITIVE PROGRAMMING STATS ================= */
 
-/* Competitive Programming Stats */
 .cp-stats {
     display: flex;
     gap: 10px;
-    margin-top: 22px;
+    margin-top: 24px;
     width: 100%;
     max-width: 650px;
+    min-width: 0;
 }
 
 /* Individual Stat Card */
@@ -13,9 +14,9 @@
     text-decoration: none;
     color: inherit;
     position: relative;
-    flex: 1;
+    flex: 1 1 0;
     min-width: 0;
-    min-height: 110px;
+    min-height: 108px;
     padding: 10px 8px;
     display: flex;
     align-items: center;
@@ -25,17 +26,15 @@
     background: rgba(0, 229, 229, 0.026);
     border: 1px solid #00e5e5;
     border-radius: 16px;
-    /* box-shadow: 0 0 12px rgba(241, 42, 7, 0.98); */
 
     overflow: hidden;
     isolation: isolate;
     transition: all 0.3s ease;
-    transform: translateY(-35px);
 }
 
 /* Card Hover Effect */
 .stat-card:hover {
-    transform: translateY(-40px);
+    transform: translateY(-4px);
     border-color: #00ffff;
     box-shadow: 0 0 20px rgba(0, 229, 229, 0.3);
 }
@@ -74,7 +73,7 @@
 
 .stat-info p {
     color: #00e5e5;
-    font-size: 29px;
+    font-size: 28px;
     font-weight: bold;
     margin-top: 3px;
     white-space: nowrap;
@@ -85,18 +84,89 @@
     color: #a7eaff;
     font-size: 13px;
     font-weight: 500;
+    white-space: nowrap;
 }
 
-/* Mobile Stats */
-@media (max-width: 600px) {
+/* ================= RESPONSIVE STATS ================= */
+
+@media (max-width: 1100px) {
+    .platform-logo {
+        width: 42px;
+        height: 42px;
+    }
+
+    .stat-info h3 {
+        font-size: 14px;
+    }
+
+    .stat-info p {
+        font-size: 24px;
+    }
+
+    .stat-info span {
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 720px) {
     .cp-stats {
-        width: 100%;
         flex-wrap: wrap;
-        gap: 10px;
     }
 
     .stat-card {
         flex: 1 1 100%;
-        min-height: 95px;
+        min-height: 92px;
+    }
+
+    .platform-logo {
+        width: 46px;
+        height: 46px;
+    }
+
+    .stat-info h3 {
+        font-size: 15px;
+    }
+
+    .stat-info p {
+        font-size: 26px;
+    }
+
+    .stat-info span {
+        font-size: 13px;
+    }
+}
+
+/* Narrow two-column hero: stack icon above text so nothing gets clipped */
+@media (min-width: 1025px) and (max-width: 1240px) {
+    .stat-card {
+        flex-direction: column;
+        gap: 4px;
+        padding: 12px 6px;
+        text-align: center;
+    }
+
+    .platform-logo {
+        width: 36px;
+        height: 36px;
+        padding: 0;
+    }
+
+    .stat-info {
+        text-align: center;
+    }
+
+    .stat-info h3 {
+        font-size: 14px;
+        text-align: center;
+    }
+
+    .stat-info p {
+        font-size: 22px;
+        margin-top: 0;
+        text-align: center;
+    }
+
+    .stat-info span {
+        font-size: 11px;
     }
 }

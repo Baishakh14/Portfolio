@@ -1,0 +1,90 @@
+/* ================= RESPONSIVE NAVBAR ================= */
+
+/* Tablet & small laptop: logo + menu on row 1, social links on row 2 */
+@media (max-width: 900px) {
+    header {
+        left: 3%;
+        right: 3%;
+        margin: 10px 0;
+        padding: 10px 18px;
+        border-radius: 26px;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+        gap: 8px 14px;
+    }
+
+    .logo {
+        order: 1;
+        margin-right: auto;
+        font-size: 24px;
+    }
+
+    nav ul {
+        order: 2;
+        justify-content: center;
+        align-items: center;
+        gap: 5px;
+        margin-left: auto;
+    }
+
+    nav ul li a {
+        font-size: 13px;
+        padding: 8px 14px;
+        white-space: nowrap;
+    }
+
+    .nav-social-links {
+        order: 3;
+        flex-basis: 100%;
+        justify-content: center;
+        gap: 24px;
+    }
+
+    .nav-social-links a {
+        font-size: 14px;
+        padding: 3px 0;
+    }
+}
+
+/* Phones: three tidy centred rows */
+@media (max-width: 560px) {
+    header {
+        padding: 10px 12px;
+        border-radius: 22px;
+    }
+
+    nav {
+        gap: 8px;
+    }
+
+    .logo {
+        flex-basis: 100%;
+        margin-right: 0;
+        text-align: center;
+        font-size: 22px;
+    }
+
+    nav ul {
+        flex-basis: 100%;
+        flex-wrap: wrap;
+        margin-left: 0;
+        gap: 6px;
+    }
+
+    nav ul li a {
+        font-size: 12px;
+        padding: 7px 12px;
+    }
+
+    .nav-social-links {
+        gap: 20px;
+    }
+
+    .nav-social-links a {
+        font-size: 13px;
+    }
+}
