@@ -1,0 +1,179 @@
+/* ================= GITHUB CTA CARD ================= */
+
+#more-projects {
+    padding: 0 0 20px;
+}
+
+.github-banner {
+    position: relative;
+    overflow: hidden;
+    width: min(900px, 90%);
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 26px 28px;
+    background:
+        radial-gradient(circle at 88% 10%, rgba(232, 200, 121, 0.1), transparent 42%),
+        linear-gradient(110deg, rgba(0, 229, 229, 0.11), rgba(0, 229, 229, 0.03) 55%, rgba(232, 200, 121, 0.05));
+    border: 1px solid rgba(0, 229, 229, 0.3);
+    border-radius: 22px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 14px 32px rgba(0, 0, 0, 0.22);
+    transition: border-color 0.35s ease, box-shadow 0.35s ease, background 0.35s ease;
+}
+
+/* Glowing accent line along the top edge */
+.github-banner::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 14%;
+    right: 14%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #65f5d0, #E8C879, transparent);
+    opacity: 0.85;
+}
+
+.github-banner:hover {
+    border-color: rgba(101, 245, 208, 0.8);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 18px 36px rgba(0, 0, 0, 0.3), 0 0 26px rgba(0, 229, 229, 0.22);
+}
+
+.github-banner-icon {
+    flex: 0 0 56px;
+    width: 56px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    border: 1px solid rgba(0, 229, 229, 0.42);
+    background: linear-gradient(150deg, rgba(0, 229, 229, 0.18), rgba(0, 229, 229, 0.04));
+    color: #65f5d0;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 0 16px rgba(0, 229, 229, 0.22);
+    transition: transform 0.35s ease, box-shadow 0.35s ease, color 0.35s ease;
+}
+
+.github-banner:hover .github-banner-icon {
+    transform: scale(1.06) rotate(-3deg);
+    color: #ffffff;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 0 24px rgba(0, 229, 229, 0.38);
+}
+
+.github-banner-text {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.github-banner-text strong {
+    color: #eafffb;
+    font-family: Arial, sans-serif;
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+}
+
+.github-banner-text span {
+    color: #c2d9df;
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+/* CTA pill inside the card */
+.github-cta {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 22px;
+    border: 1px solid #00ffff;
+    border-radius: 30px;
+    background: transparent;
+    color: #e8f4ff;
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    white-space: nowrap;
+    text-decoration: none;
+    cursor: pointer;
+    transition: color 0.3s ease, background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease,
+        transform 0.3s ease;
+}
+
+.github-cta:hover,
+.github-cta:focus-visible {
+    transform: translateY(-2px);
+}
+
+.github-cta:focus-visible {
+    outline: 2px solid #65f5d0;
+    outline-offset: 3px;
+}
+
+.github-cta-arrow {
+    font-size: 16px;
+    line-height: 1;
+    transition: transform 0.3s ease;
+}
+
+/* Hover: fill the pill with teal gradient and invert the text */
+.github-cta:hover,
+.github-cta:focus-visible {
+    color: #001217;
+    background: linear-gradient(90deg, #00e5e5, #65f5d0);
+    border-color: #65f5d0;
+    box-shadow: 0 0 20px rgba(0, 229, 229, 0.45);
+}
+
+.github-cta:hover .github-cta-arrow,
+.github-cta:focus-visible .github-cta-arrow {
+    transform: translate(2px, -2px);
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 750px) {
+    .github-banner {
+        width: 92%;
+        padding: 20px 20px;
+        gap: 16px;
+    }
+}
+
+@media (max-width: 640px) {
+    .github-banner {
+        flex-wrap: wrap;
+        padding: 18px;
+        gap: 14px;
+    }
+
+    .github-banner-icon {
+        flex-basis: 46px;
+        width: 46px;
+        height: 46px;
+    }
+
+    .github-banner-text {
+        flex-basis: calc(100% - 62px);
+    }
+
+    .github-banner-text strong {
+        font-size: 18.5px;
+    }
+
+    .github-banner-text span {
+        font-size: 14.5px;
+    }
+
+    .github-cta {
+        flex: 1 1 100%;
+        justify-content: center;
+        padding: 11px 16px;
+        font-size: 15px;
+    }
+}

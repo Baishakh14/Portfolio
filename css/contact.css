@@ -1,0 +1,293 @@
+/* ================= CONTACT SECTION ================= */
+
+#contact {
+    padding: 30px 5% 10px;
+}
+
+.contact-panel {
+    position: relative;
+    overflow: hidden;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: clamp(38px, 5vw, 64px) clamp(22px, 5vw, 56px);
+    text-align: center;
+    border: 1px solid rgba(0, 229, 229, 0.3);
+    border-radius: 28px;
+    background:
+        radial-gradient(circle at 85% 10%, rgba(232, 200, 121, 0.09), transparent 45%),
+        linear-gradient(160deg, rgba(0, 229, 229, 0.11), rgba(0, 32, 40, 0.55) 45%, rgba(0, 10, 14, 0.72));
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 24px 60px rgba(0, 0, 0, 0.35);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+/* Glowing accent line along the top edge */
+.contact-panel::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 10%;
+    right: 10%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #00e5e5, #65f5d0, #E8C879, transparent);
+    opacity: 0.85;
+}
+
+/* Soft corner glow */
+.contact-panel::after {
+    content: "";
+    position: absolute;
+    top: -90px;
+    right: -70px;
+    width: 240px;
+    height: 240px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0, 229, 229, 0.22), transparent 70%);
+    pointer-events: none;
+}
+
+.contact-panel > * {
+    position: relative;
+    z-index: 1;
+}
+
+.contact-panel .section-eyebrow {
+    justify-content: center;
+    margin: 0 auto 12px;
+    font-size: 12.5px;
+    letter-spacing: 2.6px;
+    color: #a8f2e4;
+}
+
+.contact-panel h2 {
+    margin-bottom: 16px;
+    font-family: Arial, sans-serif;
+    font-size: clamp(26px, 3.2vw, 40px);
+    line-height: 1.22;
+    letter-spacing: 0.2px;
+    background: linear-gradient(95deg, #f2fffb 0%, #7ff7df 38%, #22e5ea 68%, #E8C879 105%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 16px rgba(0, 229, 229, 0.18));
+}
+
+.contact-panel p {
+    max-width: 660px;
+    margin: 0 auto 28px;
+    color: #c7dde3;
+    font-family: Arial, sans-serif;
+    font-size: clamp(16px, 1.4vw, 18px);
+    line-height: 1.75;
+    text-align: center;
+}
+
+.contact-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.contact-actions .hero-btn {
+    min-width: 130px;
+}
+
+/* ---------- Copy Email Chip ---------- */
+
+.email-copy {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    max-width: 100%;
+    padding: 9px 13px 9px 16px;
+    border: 1px dashed rgba(101, 245, 208, 0.45);
+    border-radius: 999px;
+    background: rgba(0, 18, 23, 0.6);
+    color: #d6fff8;
+    font-family: "Lucida Console", "Courier New", monospace;
+    font-size: 14.5px;
+    cursor: pointer;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease, color 0.3s ease, background 0.3s ease;
+}
+
+.email-copy:hover {
+    border-color: #65f5d0;
+    color: #ffffff;
+    background: rgba(0, 229, 229, 0.1);
+    box-shadow: 0 0 16px rgba(0, 229, 229, 0.25);
+}
+
+.email-copy:focus-visible {
+    outline: 2px solid #65f5d0;
+    outline-offset: 3px;
+}
+
+.email-copy.copied {
+    border-style: solid;
+    border-color: #65f5d0;
+    box-shadow: 0 0 18px rgba(0, 229, 229, 0.35);
+}
+
+.email-copy-icon {
+    color: #65f5d0;
+    font-size: 15px;
+    line-height: 1;
+}
+
+.email-copy-text {
+    overflow-wrap: anywhere;
+    letter-spacing: 0.2px;
+}
+
+.email-copy-badge {
+    padding: 3px 11px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #00e5e5, #65f5d0);
+    color: #001217;
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+/* ================= BACK TO TOP BUTTON ================= */
+
+.back-to-top {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 900;
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 1px solid #00e5e5;
+    border-radius: 50%;
+    background: rgba(0, 18, 23, 0.92);
+    color: #65f5d0;
+    box-shadow: 0 0 16px rgba(0, 229, 229, 0.3), 0 6px 16px rgba(0, 0, 0, 0.35);
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(14px);
+    transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s ease, background 0.3s ease,
+        color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.back-to-top.show {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+}
+
+.back-to-top.show:hover {
+    transform: translateY(-3px);
+    background: #00e5e5;
+    color: #001217;
+    box-shadow: 0 0 24px rgba(0, 229, 229, 0.6);
+}
+
+.back-to-top:focus-visible {
+    outline: 2px solid #65f5d0;
+    outline-offset: 3px;
+}
+
+.back-to-top svg {
+    display: block;
+}
+
+/* ================= CONTACT RESPONSIVE ================= */
+
+@media (max-width: 600px) {
+    #contact {
+        padding: 20px 20px 10px;
+    }
+
+    .contact-panel {
+        padding: 36px 22px;
+        border-radius: 22px;
+    }
+
+    .contact-panel p {
+        margin-bottom: 24px;
+    }
+
+    .contact-actions {
+        gap: 10px;
+    }
+
+    .contact-actions .hero-btn {
+        flex: 1 1 auto;
+    }
+
+    .email-copy {
+        padding: 10px 12px;
+        gap: 7px;
+        font-size: 12px;
+        row-gap: 7px;
+    }
+
+    .email-copy-icon {
+        font-size: 14px;
+    }
+
+    .email-copy-badge {
+        padding: 3px 9px;
+        font-size: 10px;
+        letter-spacing: 0.5px;
+    }
+
+    .back-to-top {
+        right: 16px;
+        bottom: 16px;
+        width: 44px;
+        height: 44px;
+    }
+}
+
+/* Extra small phones: keep the email address on one line */
+@media (max-width: 360px) {
+    .contact-panel {
+        padding: 32px 16px;
+    }
+
+    .email-copy {
+        display: grid;
+        grid-template-columns: auto auto;
+        grid-template-areas:
+            "icon text"
+            "badge badge";
+        align-items: center;
+        justify-content: center;
+        justify-items: center;
+        padding: 10px 12px;
+        column-gap: 6px;
+        row-gap: 7px;
+        font-size: 11px;
+    }
+
+    .email-copy-icon {
+        grid-area: icon;
+    }
+
+    .email-copy-text {
+        grid-area: text;
+        justify-self: start;
+        overflow-wrap: normal;
+        white-space: nowrap;
+    }
+
+    .email-copy-badge {
+        grid-area: badge;
+    }
+}

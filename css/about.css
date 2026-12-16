@@ -152,114 +152,493 @@
     margin: 55px auto 0;
 }
 
-/* Individual Profile */
-.profile-item {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin-bottom: 18px;
-    font-size: clamp(15px, 1.4vw, 18px);
+/* Profile Cards Grid */
+.profile-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
 }
 
-/* Profile Logo */
-.profile-item img {
-    width: 40px;
-    height: 40px;
-    min-width: 40px;
-    object-fit: contain;
-    background: #ffffff;
-    padding: 3px;
-    border-radius: 6px;
+.profile-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 16px;
+    background: rgba(0, 229, 229, 0.035);
+    border: 1px solid rgba(0, 229, 229, 0.3);
+    border-radius: 16px;
+    text-decoration: none;
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+}
+
+.profile-card:last-child {
+    grid-column: 1 / -1;
+}
+
+.profile-card:hover,
+.profile-card:focus-visible {
+    transform: translateY(-3px);
+    border-color: #00ffff;
+    background: rgba(0, 229, 229, 0.08);
+    box-shadow: 0 0 18px rgba(0, 229, 229, 0.25);
+}
+
+.profile-card:focus-visible {
+    outline: 2px solid #65f5d0;
+    outline-offset: 2px;
+}
+
+/* Soft rounded logo tile */
+.profile-logo {
+    flex: 0 0 46px;
+    width: 46px;
+    height: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px;
+    background: linear-gradient(145deg, #ffffff, #d9f7f4);
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
     transition: transform 0.3s ease;
 }
 
-/* Platform Name */
-.profile-item span {
-    color: #d5dfdf;
-    font-weight: 500;
-    font-family: "Lucida Console", "Courier New", monospace;
+.profile-card:hover .profile-logo {
+    transform: scale(1.05);
 }
 
-/* Profile Username Link */
-.profile-item a {
-    position: relative;
-    color: #17f9db;
-    text-decoration: none;
-    font-weight: 600;
-    font-family: "Lucida Console", "Courier New", monospace;
-    padding-bottom: 4px;
-    transition: color 0.3s ease;
-    overflow-wrap: anywhere;
-}
-
-/* Premium Hover Underline */
-.profile-item a::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    bottom: 0;
-    width: 0;
-    height: 2px;
-    border-radius: 5px;
-    background: linear-gradient(90deg, #65F5D0, #E8C879);
-    transition: width 0.3s ease;
-}
-
-.profile-item a:hover {
-    color: #E8C879;
-}
-
-.profile-item a:hover::after {
+.profile-logo img {
     width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.profile-info {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.profile-platform {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    color: #e8f4ff;
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+}
+
+.profile-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 4px 12px;
+    border: 1px solid rgba(101, 245, 208, 0.45);
+    border-radius: 999px;
+    background: linear-gradient(135deg, rgba(0, 229, 229, 0.2), rgba(101, 245, 208, 0.07));
+    color: #c9fff5;
+    font-family: Arial, sans-serif;
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    line-height: 1.3;
+    white-space: nowrap;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 0 12px rgba(0, 229, 229, 0.16);
+    transition: border-color 0.3s ease, background 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Small glowing status dot for a premium chip look */
+.profile-tag::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #65f5d0;
+    box-shadow: 0 0 7px #00e5e5;
+    flex-shrink: 0;
+}
+
+.profile-card:hover .profile-tag,
+.profile-card:focus-visible .profile-tag {
+    border-color: rgba(101, 245, 208, 0.85);
+    background: linear-gradient(135deg, rgba(0, 229, 229, 0.3), rgba(101, 245, 208, 0.14));
+    color: #ffffff;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 0 16px rgba(0, 229, 229, 0.32);
+}
+
+.profile-username {
+    color: #d5dfdf;
+    font-family: "Lucida Console", "Courier New", monospace;
+    font-size: 13.5px;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+    transition: color 0.3s ease;
+}
+
+.profile-card:hover .profile-username {
+    color: #00fbff;
+}
+
+.profile-arrow {
+    flex-shrink: 0;
+    color: #65f5d0;
+    font-size: 18px;
+    line-height: 1;
+    transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.profile-card:hover .profile-arrow {
+    color: #00ffff;
+    transform: translate(2px, -2px);
 }
 
 /* ================= CONTEST PARTICIPATION & ACHIEVEMENTS ================= */
 
 .about-achievements {
+    position: relative;
     width: 100%;
     max-width: 1200px;
     margin: 55px auto 0;
 }
 
-.about-achievements ul,
-.about-extra ul {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    font-family: "Lucida Console", "Courier New", monospace;
+/* Soft ambient glow behind the whole section */
+.about-achievements::before {
+    content: "";
+    position: absolute;
+    top: -30px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 92%;
+    height: 300px;
+    background: radial-gradient(ellipse at 50% 0%, rgba(0, 229, 229, 0.09), transparent 70%);
+    pointer-events: none;
+    z-index: 0;
 }
 
-.about-achievements li,
-.about-extra li {
-    font-size: clamp(15px, 1.4vw, 18px);
-    line-height: 1.7;
-    color: #d5dfdf;
-    margin-bottom: 4px;
-    padding-left: 22px;
+.about-achievements > * {
     position: relative;
-    font-family: "Lucida Console", "Courier New", monospace;
+    z-index: 1;
 }
 
-/* Small Teal Bullet */
-.about-achievements li::before,
-.about-extra li::before {
-    content: "▹";
+/* Section Header */
+.achievements-header {
+    margin-bottom: 28px;
+}
+
+.section-eyebrow {
+    display: flex;
+    width: fit-content;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+    color: #a3f2e4;
+    font-family: Arial, sans-serif;
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 2.6px;
+    text-transform: uppercase;
+}
+
+.section-eyebrow::before {
+    content: "";
+    width: 26px;
+    height: 2px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, #E8C879, #65f5d0);
+    box-shadow: 0 0 8px rgba(101, 245, 208, 0.5);
+}
+
+.about-achievements h3 {
+    display: inline-block;
+    margin-bottom: 0;
+    background: linear-gradient(95deg, #f2fffb 0%, #7ff7df 38%, #22e5ea 68%, #E8C879 105%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 14px rgba(0, 229, 229, 0.18));
+}
+
+.about-achievements h3::after {
+    content: "";
+    display: block;
+    width: 130px;
+    height: 3px;
+    margin-top: 10px;
+    border-radius: 3px;
+    background: linear-gradient(90deg, #65f5d0, #00e5e5 55%, #E8C879);
+    box-shadow: 0 0 14px rgba(0, 229, 229, 0.45);
+}
+
+/* Summary Stats Row */
+.achievement-summary {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 34px;
+}
+
+.summary-card {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 18px 12px 16px;
+    text-align: center;
+    background: linear-gradient(160deg, rgba(0, 229, 229, 0.1), rgba(0, 229, 229, 0.02) 55%, rgba(232, 200, 121, 0.05));
+    border: 1px solid rgba(0, 229, 229, 0.3);
+    border-radius: 16px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+}
+
+/* Thin glowing accent line on top of each stat card */
+.summary-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 18%;
+    right: 18%;
+    height: 2px;
+    border-radius: 0 0 4px 4px;
+    background: linear-gradient(90deg, transparent, #65f5d0 30%, #E8C879 70%, transparent);
+    opacity: 0.85;
+}
+
+/* Soft corner glow */
+.summary-card::after {
+    content: "";
+    position: absolute;
+    top: -44px;
+    right: -44px;
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0, 229, 229, 0.24), transparent 70%);
+    pointer-events: none;
+}
+
+.summary-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(101, 245, 208, 0.8);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 10px 24px rgba(0, 0, 0, 0.28), 0 0 24px rgba(0, 229, 229, 0.24);
+}
+
+.summary-card strong {
+    font-family: "Lucida Console", "Courier New", monospace;
+    font-size: clamp(24px, 2.5vw, 32px);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: 0.5px;
+    background: linear-gradient(180deg, #ffffff 0%, #8ffbe6 48%, #00d8e0 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 10px rgba(0, 229, 229, 0.32));
+}
+
+.summary-card span {
+    color: #b3e0ea;
+    font-family: Arial, sans-serif;
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: 1.1px;
+    text-transform: uppercase;
+}
+
+/* Year Groups */
+.achievement-year {
+    margin-bottom: 30px;
+}
+
+.achievement-year:last-child {
+    margin-bottom: 0;
+}
+
+/* Year heading: glowing gradient pill + fading divider line */
+.year-head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 14px;
+}
+
+.year-head::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(101, 245, 208, 0.55), rgba(101, 245, 208, 0.08) 70%, transparent);
+}
+
+.year-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 18px;
+    border: 1px solid rgba(150, 255, 235, 0.7);
+    border-radius: 999px;
+    background: linear-gradient(135deg, #00e5e5, #65f5d0);
+    color: #001217;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    line-height: 1.2;
+    box-shadow: 0 0 18px rgba(0, 229, 229, 0.45), 0 4px 12px rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.year-badge:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 0 26px rgba(0, 229, 229, 0.7), 0 6px 14px rgba(0, 0, 0, 0.35);
+}
+
+.achievement-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.achievement-card {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 13px 16px;
+    background: linear-gradient(135deg, rgba(0, 229, 229, 0.055), rgba(0, 229, 229, 0.015));
+    border: 1px solid rgba(0, 229, 229, 0.2);
+    border-radius: 14px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+}
+
+/* Left accent bar slides in on hover */
+.achievement-card::before {
+    content: "";
     position: absolute;
     left: 0;
-    color: #65f5d0;
-    font-size: 20px;
+    top: 16%;
+    bottom: 16%;
+    width: 3px;
+    border-radius: 0 3px 3px 0;
+    background: linear-gradient(180deg, #65f5d0, #00e5e5);
+    opacity: 0;
+    transition: opacity 0.3s ease;
 }
 
-/* Highlight Achievement Positions */
-.about-achievements li strong {
-    color: #23eaf5;
-    font-weight: 600;
-    transition: 0.3s ease;
+.achievement-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(0, 229, 229, 0.65);
+    background: linear-gradient(135deg, rgba(0, 229, 229, 0.1), rgba(0, 229, 229, 0.03));
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 10px 22px rgba(0, 0, 0, 0.22), 0 0 18px rgba(0, 229, 229, 0.18);
 }
 
-.about-achievements li strong:hover {
-    text-shadow: 0 0 8px rgba(75, 194, 237, 0.718);
+.achievement-card:hover::before {
+    opacity: 1;
+}
+
+/* Rank medal chip: small label on top + bold position */
+.achievement-rank {
+    flex: 0 0 auto;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1px;
+    min-width: 96px;
+    padding: 6px 12px;
+    border: 1px solid rgba(0, 255, 255, 0.32);
+    border-radius: 11px;
+    background: linear-gradient(160deg, rgba(0, 255, 255, 0.13), rgba(0, 255, 255, 0.03));
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    text-align: center;
+    white-space: nowrap;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.achievement-card:hover .achievement-rank {
+    border-color: rgba(101, 245, 208, 0.6);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 0 14px rgba(0, 229, 229, 0.16);
+}
+
+.rank-label {
+    color: #8bf0e6;
+    font-family: Arial, sans-serif;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 1.6px;
+    line-height: 1.3;
+    text-transform: uppercase;
+}
+
+.rank-pos {
+    color: #4df3ff;
+    font-family: "Lucida Console", "Courier New", monospace;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    line-height: 1.25;
+    text-shadow: 0 0 10px rgba(0, 229, 229, 0.35);
+}
+
+.achievement-name {
+    color: #e1ecf2;
+    font-family: "Lucida Console", "Courier New", monospace;
+    font-size: 14.5px;
+    line-height: 1.5;
+    letter-spacing: 0.2px;
+    transition: color 0.3s ease;
+}
+
+.achievement-card:hover .achievement-name {
+    color: #ffffff;
+}
+
+/* Champion Highlight */
+.achievement-card.featured {
+    grid-column: 1 / -1;
+    border-color: rgba(232, 200, 121, 0.55);
+    background: linear-gradient(100deg, rgba(232, 200, 121, 0.16), rgba(232, 200, 121, 0.06) 45%, rgba(0, 229, 229, 0.06));
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 0 22px rgba(232, 200, 121, 0.14);
+}
+
+.achievement-card.featured::before {
+    background: linear-gradient(180deg, #E8C879, #f6e2a8);
+    opacity: 1;
+}
+
+.achievement-card.featured:hover {
+    border-color: #E8C879;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 10px 24px rgba(0, 0, 0, 0.24), 0 0 26px rgba(232, 200, 121, 0.32);
+}
+
+.achievement-card.featured .achievement-rank {
+    border-color: rgba(232, 200, 121, 0.55);
+    background: linear-gradient(160deg, rgba(232, 200, 121, 0.2), rgba(232, 200, 121, 0.06));
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 0 14px rgba(232, 200, 121, 0.18);
+    color: #f3d996;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+}
+
+.achievement-card.featured .achievement-name {
+    color: #f5fbf3;
+    font-size: 15.5px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
 }
 
 /* ================= EXTRA ACTIVITIES ================= */
@@ -270,20 +649,42 @@
     margin: 55px auto 0;
 }
 
-.about-extra li {
-    line-height: 1.6;
-    margin-bottom: 10px;
+.extra-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
 }
 
-/* Highlight Activity Titles */
-.about-extra li strong {
+.extra-card {
+    padding: 14px 16px;
+    background: rgba(0, 229, 229, 0.03);
+    border: 1px solid rgba(0, 229, 229, 0.22);
+    border-radius: 14px;
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+}
+
+.extra-card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(0, 229, 229, 0.65);
+    background: rgba(0, 229, 229, 0.07);
+    box-shadow: 0 0 14px rgba(0, 229, 229, 0.18);
+}
+
+.extra-card h4 {
+    margin-bottom: 6px;
     color: #3eecdd;
-    font-weight: 600;
-    transition: 0.3s ease;
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.2px;
 }
 
-.about-extra li strong:hover {
-    text-shadow: 0 0 8px rgba(75, 194, 237, 0.718);
+.extra-card p {
+    color: #d5dfdf;
+    font-family: "Lucida Console", "Courier New", monospace;
+    font-size: 14px;
+    line-height: 1.65;
+    text-align: left;
 }
 
 /* ================= ABOUT RESPONSIVE ================= */
@@ -303,6 +704,32 @@
 
     .about-text {
         width: 100%;
+    }
+
+    .profile-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 700px) {
+    .achievement-summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .achievement-grid,
+    .extra-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .achievement-card {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+        padding: 12px 14px;
+    }
+
+    .achievement-rank {
+        min-width: 0;
     }
 }
 
@@ -329,5 +756,24 @@
 
     .role-highlight {
         margin-bottom: 16px;
+    }
+
+    .profile-card {
+        gap: 12px;
+        padding: 12px;
+    }
+
+    .profile-logo {
+        flex-basis: 42px;
+        width: 42px;
+        height: 42px;
+    }
+
+    .summary-card {
+        padding: 12px 8px;
+    }
+
+    .achievement-name {
+        font-size: 13.5px;
     }
 }

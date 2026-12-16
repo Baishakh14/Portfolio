@@ -31,25 +31,6 @@ body {
     overflow-x: hidden;
 }
 
-/* Solid Background Behind Fixed Navbar */
-body::before {
-    content: "";
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: var(--nav-bottom);
-    background: var(--bg-deep);
-    z-index: 999;
-    pointer-events: none;
-    transition: opacity 0.3s ease;
-}
-
-/* Hide the solid top strip once the navbar collapses on scroll */
-body.nav-scrolled::before {
-    opacity: 0;
-}
-
 /* Smooth Section Scrolling */
 html {
     scroll-behavior: smooth;
@@ -85,5 +66,35 @@ p {
     :root {
         --nav-bottom: 126px;
         --nav-offset: 140px;
+    }
+}
+
+/* ================= SCROLL REVEAL ================= */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(26px);
+    transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.reveal.is-visible {
+    opacity: 1;
+    transform: none;
+}
+
+/* ================= REDUCED MOTION ================= */
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
     }
 }

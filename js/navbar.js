@@ -51,10 +51,8 @@ function handleScroll() {
 
     if (!isScrolled && y > SCROLL_SHOW) {
         navbar.classList.add("scrolled");
-        document.body.classList.add("nav-scrolled");
     } else if (isScrolled && y <= SCROLL_HIDE) {
         navbar.classList.remove("scrolled");
-        document.body.classList.remove("nav-scrolled");
         setMenuOpen(false);
     }
 }

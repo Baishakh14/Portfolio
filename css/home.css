@@ -35,6 +35,46 @@
     line-height: 1.5;
 }
 
+/* Hero Call-to-Action Buttons */
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.hero-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 11px 24px;
+    border: 1px solid #00ffff;
+    border-radius: 30px;
+    background: transparent;
+    color: #e8f4ff;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    text-decoration: none;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease,
+        color 0.3s ease, border-color 0.3s ease;
+}
+
+/* Hover: fill with teal and invert the text */
+.hero-btn:hover,
+.hero-btn:focus-visible {
+    color: #001217;
+    background: linear-gradient(90deg, #00e5e5, #65f5d0);
+    border-color: #65f5d0;
+    box-shadow: 0 0 22px rgba(0, 229, 229, 0.5);
+    transform: translateY(-3px);
+}
+
+.hero-btn:focus-visible {
+    outline: 2px solid #65f5d0;
+    outline-offset: 3px;
+}
+
 /* ================= WORKSPACE ================= */
 .workspace {
     min-width: 0;
@@ -110,11 +150,17 @@
     object-fit: contain;
 }
 
-.tool-icon:hover {
+.tool-icon:hover,
+.tool-icon:focus-visible {
     border-color: #00ffff;
     background: rgba(0, 229, 229, 0.20);
     transform: translateY(-3px);
     box-shadow: 0 0 12px rgba(0, 229, 229, 0.35);
+}
+
+.tool-icon:focus-visible {
+    outline: 2px solid #65f5d0;
+    outline-offset: 2px;
 }
 
 /* Language name below each icon (shown on hover / focus) */
@@ -133,7 +179,8 @@
     z-index: 3;
 }
 
-.tool-icon:hover span {
+.tool-icon:hover span,
+.tool-icon:focus span {
     display: block;
 }
 
@@ -163,18 +210,51 @@
         padding: 16px 20px 40px;
     }
 
-    .tools-list {
-        gap: 7px;
+    .hero-actions {
+        margin-top: 16px;
+        gap: 10px;
     }
 
+    .hero-btn {
+        flex: 1 1 auto;
+        padding: 10px 16px;
+        font-size: 14px;
+    }
+
+    .tools-list {
+        gap: 8px;
+    }
+
+    /* On touch screens hover doesn't exist, so show the names under each icon */
     .tool-icon {
-        width: 36px;
-        height: 36px;
-        flex: 0 0 36px;
+        width: auto;
+        min-width: 46px;
+        height: auto;
+        flex: 0 0 auto;
+        flex-direction: column;
+        gap: 4px;
+        padding: 6px 7px 5px;
     }
 
     .tool-icon img {
-        width: 24px;
-        height: 24px;
+        width: 26px;
+        height: 26px;
+    }
+
+    .tool-icon span {
+        display: block;
+        position: static;
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+        color: #9ff7f0;
+        font-size: 10px;
+        line-height: 1.1;
+    }
+
+    .tool-icon:hover {
+        transform: none;
+        box-shadow: none;
     }
 }
