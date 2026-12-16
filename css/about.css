@@ -1,0 +1,362 @@
+/* ================= ABOUT SECTION ================= */
+
+#about {
+    margin-top: -230px;
+    padding: 60px 5%;
+}
+
+/* About Section Heading */
+.about-heading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+    margin-bottom: 50px;
+}
+
+.about-heading h2 {
+    font-size: 36px;
+    color: #dbf6ef;
+    white-space: nowrap;
+    margin: 0;
+}
+
+/* Heading Divider Lines */
+.heading-line {
+    flex: 1;
+    height: 1px;
+    background: #35e5b8;
+    border-radius: 10px;
+}
+
+/* ================= ABOUT INTRODUCTION ================= */
+
+.about-intro {
+    display: flex;
+    align-items: flex-start;
+    gap: 35px;
+    width: 100%;
+    margin-top: 40px;
+}
+
+/* Profile Picture */
+.about-image {
+    flex-shrink: 0;
+    /* width: 250px; */
+    transform: translateY(-30px);
+}
+
+.about-image img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 18px;
+    border: none;
+    box-shadow: none;
+}
+
+/* Introduction Text */
+.about-text {
+    flex: 1;
+    min-width: 0;
+    transform: translateY(-10px);
+}
+
+.about-text h3 {
+    font-size: 28px;
+    color: #00f4b7;
+    margin: 0 0 18px;
+}
+
+/* Introduction Paragraph */
+.about-text p {
+    font-size: 18.5px;
+    font-weight: 400;
+    line-height: 1.6;
+    letter-spacing: 0.2px;
+    color: #d5dfdf;
+    margin-bottom: 18px;
+    font-family: "Lucida Console", "Courier New", monospace;
+}
+
+/* Professional Role Highlight */
+.role-highlight {
+    font-size: 22px;
+    font-weight: 60;
+    color: #f3fbf1;
+    margin: -8px 0 22px;
+    line-height: 1.7;
+    /* text-shadow: 0 0 8px rgba(226, 248, 242, 0.719); */
+    transform: translate(-5px, -8px);
+    font-family: "Times New Roman", Times, serif;
+}
+
+.role-highlight span {
+    color: #af7af5;
+    margin: 0 6px;
+}
+
+/* ================= COMPETITIVE PROGRAMMING & DSA ================= */
+
+.about-cp {
+    width: 100%;
+    margin-top: 55px;
+}
+
+.about-cp h3 {
+    font-size: 26px;
+    color: #65f5d0;
+    margin-bottom: 18px;
+}
+
+.about-cp p {
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 1.7;
+    letter-spacing: 0.2px;
+    color: #d5dfdf;
+    margin-bottom: 18px;
+    font-family: "Lucida Console", "Courier New", monospace;
+    transform: translateY(-10px);
+
+}
+
+.about-cp h3 {
+    position: relative;
+    display: inline-block;
+}
+
+.about-cp h3::after {
+    content: "";
+    display: block;
+    width: 65px;
+    height: 2px;
+    background: #65f5d0;
+    margin-top: 8px;
+    border-radius: 2px;
+}
+.profile-item img {
+    width: 28px;
+    height: 28px;
+    object-fit: contain;
+    background: #ffffff;
+    padding: 3px;
+    border-radius: 6px;
+}
+
+/* ================= PROFILE LINKS ================= */
+
+.about-profiles {
+    width: 100%;
+    margin-top: 55px;
+    transform: translateY(-10px);
+}
+
+/* Profile Section Heading */
+.about-profiles h3 {
+    font-size: 26px;
+    color: #65f5d0;
+    margin-bottom: 25px;
+    position: relative;
+    display: inline-block;
+}
+
+/* Heading Underline */
+.about-profiles h3::after {
+    content: "";
+    display: block;
+    width: 65px;
+    height: 2px;
+    background: #65f5d0;
+    margin-top: 8px;
+    border-radius: 2px;
+}
+
+/* Individual Profile */
+.profile-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+    font-size: 18px;
+}
+
+/* Profile Logo */
+.profile-item img {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+    background: #ffffff;
+    padding: 3px;
+    border-radius: 6px;
+    transition: transform 0.3s ease;
+}
+
+/* Platform Name */
+.profile-item span {
+    color: #d5dfdf;
+    font-weight: 500;
+    font-family: "Lucida Console", "Courier New", monospace;
+}
+
+
+/* Profile Username Link */
+.profile-item a {
+    position: relative;
+    color: #17f9db;
+    text-decoration: none;
+    font-weight: 600;
+    font-family: "Lucida Console", "Courier New", monospace;
+    padding-bottom: 4px;
+    transition: color 0.3s ease;
+}
+
+/* Premium Hover Underline */
+.profile-item a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0;
+    height: 2px;
+    border-radius: 5px;
+    background: linear-gradient(90deg, #65F5D0, #E8C879);
+    transition: width 0.3s ease;
+}
+
+.profile-item a:hover {
+    color: #E8C879;
+}
+
+.profile-item a:hover::after {
+    width: 100%;
+}
+
+
+/* ================= CONTEST PARTICIPATION & ACHIEVEMENTS ================= */
+
+.about-achievements {
+    width: 100%;
+    margin-top: 55px;
+}
+
+/* Section Heading */
+.about-achievements h3 {
+    font-size: 26px;
+    color: #65f5d0;
+    margin-bottom: 25px;
+    position: relative;
+    display: inline-block;
+}
+
+.about-achievements h3::after {
+    content: "";
+    display: block;
+    width: 65px;
+    height: 2px;
+    background: #65f5d0;
+    margin-top: 8px;
+    border-radius: 2px;
+}
+
+/* Achievement List */
+.about-achievements ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.about-achievements li {
+    font-size: 18px;
+    line-height: 1.7;
+    color: #d5dfdf;
+    margin-bottom: 2px;
+    padding-left: 22px;
+    position: relative;
+    font-family: "Lucida Console", "Courier New", monospace;
+}
+
+/* Small Teal Bullet */
+.about-achievements li::before {
+    content: "▹";
+    position: absolute;
+    left: 0;
+    color: #65f5d0;
+    font-size: 20px;
+}
+
+/* Highlight Achievement Positions */
+.about-achievements li strong {
+    color: #23eaf5;
+    font-weight: 600;
+    transition: 0.3s ease;
+}
+
+.about-achievements li strong:hover {
+    text-shadow: 0 0 8px rgba(75, 194, 237, 0.718);
+}
+/* ================= EXTRA ACTIVITIES ================= */
+
+.about-extra {
+    width: 100%;
+    margin-top: 55px;
+    line-height: 1;
+}
+
+/* Section Heading */
+.about-extra h3 {
+    font-size: 26px;
+    color: #65f5d0;
+    margin-bottom: 25px;
+    position: relative;
+    display: inline-block;
+}
+
+/* Heading Underline */
+.about-extra h3::after {
+    content: "";
+    display: block;
+    width: 65px;
+    height: 2px;
+    background: #65f5d0;
+    margin-top: 8px;
+    border-radius: 2px;
+}
+
+/* Activities List */
+.about-extra ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    font-family: "Lucida Console", "Courier New", monospace;
+}
+
+.about-extra li {
+    font-size: 18px;
+    line-height: 1.5;
+    color: #d5dfdf;
+    margin-bottom: 10px;
+    padding-left: 22px;
+    position: relative;
+}
+
+/* Small Teal Bullet */
+.about-extra li::before {
+    content: "▹";
+    position: absolute;
+    left: 0;
+    color: #65f5d0;
+    font-size: 20px;
+}
+
+/* Highlight Activity Titles */
+.about-extra li strong {
+    color: #3eecdd;
+    font-weight: 600;
+    transition: 0.3s ease;
+}
+
+.about-extra li strong:hover {
+    text-shadow: 0 0 8px rgba(75, 194, 237, 0.718);
+}
+

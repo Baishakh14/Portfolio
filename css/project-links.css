@@ -1,0 +1,272 @@
+
+/* ================= PROJECT ACTION SECTION ================= */
+
+.project-action {
+    width: 90%;
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 28px;
+
+    padding: 25px 0;
+    margin: 28px auto 30px;
+}
+
+
+/* ================= PROJECT CALL TO ACTION ================= */
+
+.project-cta {
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.project-cta h3 {
+    margin: 0 0 12px;
+
+    font-size: 40px;
+    font-weight: 700;
+    color: #33E1E1;
+
+    text-align: center;
+}
+
+.project-cta p {
+    width: 100%;
+    max-width: none;
+
+    margin: 0 auto;
+
+    font-size: 20px;
+    line-height: 1.7;
+    text-align: center;
+    white-space: nowrap;
+}
+
+
+/* ================= PROJECT LINKS ================= */
+
+.project-links {
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 22px;
+}
+
+
+/* ================= DICTIONARY PREVIEW ================= */
+
+.project-preview-link {
+    position: relative;
+    display: block;
+
+    width: 85%;
+    max-width: 850px;
+
+    overflow: hidden;
+
+    border: 1px solid rgba(101, 245, 208, 0.25);
+    border-radius: 16px;
+
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.25);
+
+    transition: all 0.4s ease;
+}
+
+.project-preview-link img {
+    display: block;
+
+    width: 100%;
+    height: auto;
+
+    transition: transform 0.5s ease;
+}
+
+
+/* ================= PREVIEW OVERLAY ================= */
+
+.project-preview-overlay {
+    position: absolute;
+    inset: 0;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+
+    background: rgba(7, 24, 24, 0.82);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition: all 0.35s ease;
+}
+
+
+/* ================= PREVIEW ACTION BUTTONS ================= */
+
+.preview-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    padding: 15px 22px;
+
+    border: 1px solid;
+    border-radius: 10px;
+
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+
+    transition: all 0.3s ease;
+}
+
+.preview-action i {
+    width: 19px;
+    height: 19px;
+}
+
+
+/* ================= LIVE WEBSITE BUTTON ================= */
+
+.live-action {
+    color: #65F5D0;
+    border-color: #65F5D0;
+    background: rgba(101, 245, 208, 0.06);
+}
+
+.live-action:hover {
+    color: #102B2B;
+    background: #65F5D0;
+
+    box-shadow: 0 0 25px rgba(101, 245, 208, 0.3);
+    transform: translateY(-3px);
+}
+
+
+/* ================= SOURCE CODE BUTTON ================= */
+
+.source-action {
+    color: #E8C879;
+    border-color: #E8C879;
+    background: rgba(232, 200, 121, 0.06);
+}
+
+.source-action:hover {
+    color: #102B2B;
+    background: #E8C879;
+
+    box-shadow: 0 0 25px rgba(232, 200, 121, 0.3);
+    transform: translateY(-3px);
+}
+
+
+/* ================= PREVIEW HOVER EFFECT ================= */
+
+.project-preview-link:hover {
+    border-color: #65F5D0;
+
+    box-shadow: 0 12px 40px rgba(101, 245, 208, 0.16);
+
+    transform: translateY(-4px);
+}
+
+.project-preview-link:hover .project-preview-overlay {
+    opacity: 1;
+    visibility: visible;
+}
+
+.project-preview-link:hover img {
+    transform: scale(1.04);
+}
+
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 850px) {
+
+    .project-action {
+        width: 90%;
+        padding: 25px 0;
+    }
+
+    .project-cta h3 {
+        font-size: 32px;
+    }
+
+    .project-cta p {
+        white-space: normal;
+        font-size: 17px;
+    }
+
+    .project-preview-link {
+        width: 95%;
+    }
+
+    .project-preview-overlay {
+        gap: 12px;
+    }
+
+    .preview-action {
+        padding: 12px 15px;
+        font-size: 14px;
+    }
+}
+
+
+@media (max-width: 500px) {
+
+    .project-cta h3 {
+        font-size: 24px;
+    }
+
+    .project-cta p {
+        font-size: 14px;
+    }
+
+    .project-preview-link {
+        width: 100%;
+        border-radius: 12px;
+    }
+
+    .project-preview-overlay {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .preview-action {
+        padding: 11px 15px;
+        font-size: 13px;
+    }
+
+    .preview-action i {
+        width: 16px;
+        height: 16px;
+    }
+}
+
+
+/* ================= TOUCH DEVICES ================= */
+
+@media (hover: none) {
+
+    .project-preview-overlay {
+        opacity: 1;
+        visibility: visible;
+
+        background: rgba(7, 24, 24, 0.45);
+    }
+}

@@ -1,0 +1,41 @@
+.workspace-image {
+    width: 110%;
+    margin-top: 10px;
+    max-width: 650px;
+    transform: translateX(10px);
+    position: relative;
+    z-index: 1;
+}
+
+.workspace-image img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: contain;
+
+    -webkit-mask-image: linear-gradient(to right,
+            transparent 0%,
+            black 4%,
+            black 96%,
+            transparent 100%),
+        linear-gradient(to bottom,
+            transparent 0%,
+            black 4%,
+            black 96%,
+            transparent 100%);
+
+    -webkit-mask-composite: source-in;
+
+    mask-image: linear-gradient(to right,
+            transparent 0%,
+            black 4%,
+            black 96%,
+            transparent 100%),
+        linear-gradient(to bottom,
+            transparent 0%,
+            black 4%,
+            black 96%,
+            transparent 100%);
+
+    mask-composite: intersect;
+}
